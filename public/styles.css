@@ -1,0 +1,289 @@
+/*
+  Shared design for every page.
+  To change the colours, edit the values at the top.
+*/
+
+:root {
+  --green: #166534;      /* main accent: dark green (7:1 contrast on white) */
+  --green-soft: #e7f2ea; /* pale green behind the icon and the divider line */
+  --text: #1f2937;       /* main text: near-black */
+  --muted: #4b5563;      /* smaller text: dark grey */
+  --page: #f3f6f4;       /* page background */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* The white panel in the middle of the screen */
+.card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 30rem;
+  padding: 2.25rem 1.5rem 1.75rem;
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+/* Green band across the top of the panel */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.5rem;
+  background: var(--green);
+}
+
+/* Green pin in a pale green circle */
+.icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  padding: 0.875rem;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* "THIS DEVICE BELONGS IN" */
+.label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--muted);
+}
+
+/* The location name, e.g. "SEWING" */
+.location {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: clamp(2rem, 10vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--green);
+  overflow-wrap: break-word;
+}
+
+.message {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--green-soft);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.thanks {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* Anything marked "hidden" in the HTML stays hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- /found page: tablet ID and report button ---------- */
+
+.tablet-id {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.question {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--green);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #14532d;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* Messages after the button is pressed */
+.status {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  text-wrap: balance;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status p {
+  margin: 0.5rem 0 0;
+}
+
+.status .status-ok {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ---------- Admin pages ---------- */
+
+body.admin-page {
+  display: block;
+  padding: 1.5rem 1rem;
+}
+
+.admin {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.admin h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.admin-note {
+  max-width: 46rem;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.admin-links {
+  margin: 0 0 1rem;
+}
+
+.admin a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th,
+td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tr.muted td {
+  color: var(--muted);
+}
+
+/* On phones, let table text wrap so the main table fits on screen */
+@media (max-width: 40rem) {
+  body.admin-page {
+    padding: 1rem 0.5rem;
+  }
+
+  table {
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.35rem;
+    white-space: normal;
+  }
+
+  th {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

@@ -1,0 +1,29 @@
+// Cloudflare Worker configuration.
+// Static pages come from /public. The /found page, the report API and the
+// admin pages come from src/worker.js.
+{
+  "name": "tablet-return",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-30",
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // These addresses run the Worker code; everything else is a plain static file.
+    "run_worker_first": ["/found", "/found/", "/api/*", "/admin", "/admin/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tablet-return",
+      // Replace with the Database ID shown in the Cloudflare dashboard (README, step 3).
+      "database_id": "PASTE-YOUR-DATABASE-ID-HERE"
+    }
+  ],
+
+  // Request logging stays off: the prototype doesn't need it, and this way no
+  // IP addresses or other request details are kept.
+  "observability": { "enabled": false }
+}
