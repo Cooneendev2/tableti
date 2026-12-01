@@ -19,7 +19,7 @@
       "binding": "DB",
       "database_name": "tablet-return",
       // Replace with the Database ID shown in the Cloudflare dashboard (README, step 3).
-      "database_id": "PASTE-YOUR-DATABASE-ID-HERE"
+      "database_id": "595083af-807f-4b2e-b353-333e59154947"
     }
   ],
 
